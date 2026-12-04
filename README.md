@@ -69,7 +69,7 @@ Jika ingin menjalankan database `akademik` di **MySQL / XAMPP**:
 
 ## Testing di Postman
 
-Import file koleksi Postman [postman/akademik-api.postman_collection.json](postman/akademik-api.postman_collection.json) ke aplikasi **Postman**, pastikan server berjalan (`npm start`), lalu jalankan setiap request.
+Jalankan server (`npm start`), lalu kirim request ke `http://localhost:3000` menggunakan **Postman** sesuai tabel endpoint di atas.
 
 ## Automated Tests
 
