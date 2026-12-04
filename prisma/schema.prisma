@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MataKuliah {
+  id             Int     @id @default(autoincrement())
+  nama           String
+  kode_unik      String  @unique
+  nama_dosen     String
+  link_url_image String
+  kelas          Kelas[]
+
+  @@map("matakuliah")
+}
+
+model Mahasiswa {
+  id    Int     @id @default(autoincrement())
+  nama  String
+  nim   String  @unique
+  kelas Kelas[]
+
+  @@map("mahasiswa")
+}
+
+model Kelas {
+  id            Int        @id @default(autoincrement())
+  matakuliah_id Int
+  mahasiswa_id  Int
+  tanggalKelas  String
+  jamKelas      String
+  matakuliah    MataKuliah @relation(fields: [matakuliah_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  mahasiswa     Mahasiswa  @relation(fields: [mahasiswa_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([matakuliah_id])
+  @@index([mahasiswa_id])
+  @@map("kelas")
+}

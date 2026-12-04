@@ -1,0 +1,237 @@
+{
+  "info": {
+    "name": "Akademik API (Express.js)",
+    "_postman_id": "a7f14b6a-98c0-4a8e-b7b1-202612020001",
+    "description": "API sederhana menggunakan Express.js untuk mengelola data MataKuliah, Mahasiswa, dan pivot table Kelas (many-to-many).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "1. Create Mahasiswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fajar Nugroho\",\n  \"nim\": \"2024006\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa"]
+            }
+          }
+        },
+        {
+          "name": "2. Get All Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa"]
+            }
+          }
+        },
+        {
+          "name": "2b. Get Mahasiswa by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa", "5"]
+            }
+          }
+        },
+        {
+          "name": "3. Update Mahasiswa by ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Andi Pratama Putra\",\n  \"nim\": \"2024001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa", "1"]
+            }
+          }
+        },
+        {
+          "name": "4. Delete Mahasiswa by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa/6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa", "6"]
+            }
+          }
+        },
+        {
+          "name": "5. Enroll Mahasiswa ke MataKuliah (via Mahasiswa ID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matakuliah_id\": 1,\n  \"tanggalKelas\": \"2026-12-21\",\n  \"jamKelas\": \"10:30 - 12:30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mahasiswa/1/matakuliah",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mahasiswa", "1", "matakuliah"]
+            }
+          }
+        },
+        {
+          "name": "5b. Enroll Mahasiswa ke MataKuliah (via /api/kelas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa_id\": 2,\n  \"matakuliah_id\": 2,\n  \"tanggalKelas\": \"2026-12-22\",\n  \"jamKelas\": \"13:00 - 15:30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kelas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kelas"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MataKuliah",
+      "item": [
+        {
+          "name": "1. Create MataKuliah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Rekayasa Perangkat Lunak\",\n  \"kode_unik\": \"IF303\",\n  \"nama_dosen\": \"Dr. Hendra Wijaya, M.Sc.\",\n  \"link_url_image\": \"https://picsum.photos/seed/if303/600/400\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah"]
+            }
+          }
+        },
+        {
+          "name": "2. Get All MataKuliah beserta Mahasiswa (unik per MataKuliah)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah"]
+            }
+          }
+        },
+        {
+          "name": "2b. Get MataKuliah by ID beserta Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah", "1"]
+            }
+          }
+        },
+        {
+          "name": "3. Get Jadwal Kelas berdasarkan ID MataKuliah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah/1/jadwal",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah", "1", "jadwal"]
+            }
+          }
+        },
+        {
+          "name": "4. Update MataKuliah by ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Pemrograman Web Backend Lanjut\",\n  \"nama_dosen\": \"Prof. Dr. Budi Santoso, M.Kom.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah", "1"]
+            }
+          }
+        },
+        {
+          "name": "5. Delete MataKuliah by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/matakuliah/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "matakuliah", "3"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
